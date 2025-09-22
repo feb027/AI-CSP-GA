@@ -100,37 +100,7 @@
             color: var(--primary-color);
         }
 
-        /* --- Evolution Animation Styles --- */
-        .parent-selected {
-            border: 3px solid #4CAF50 !important;
-            box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
-            animation: pulseGreen 1s ease-in-out;
-        }
-
-        .parent-dimmed {
-            opacity: 0.3;
-            filter: grayscale(70%);
-            transition: all 0.5s ease;
-        }
-
-        .child-creating {
-            border: 2px dashed #FFC107;
-            opacity: 0.7;
-            animation: childCreation 2s ease-in-out;
-        }
-
-        .gene-transferring {
-            background-color: #2196F3;
-            color: white;
-            animation: geneTransfer 1s ease-in-out;
-        }
-
-        .gene-mutating {
-            background-color: #f44336;
-            color: white;
-            animation: geneMutation 0.8s ease-in-out 3;
-        }
-
+        /* --- Elite Protection Styles --- */
         .elite-protected {
             border: 3px solid #FFD700 !important;
             box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
@@ -151,76 +121,6 @@
             justify-content: center;
             font-size: 12px;
             color: #000;
-        }
-
-        @keyframes pulseGreen {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        @keyframes childCreation {
-            0% { opacity: 0; transform: scale(0.8); }
-            50% { opacity: 0.7; transform: scale(1.02); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        @keyframes geneTransfer {
-            0% { background-color: #2196F3; transform: translateY(0); }
-            50% { background-color: #03A9F4; transform: translateY(-3px); }
-            100% { background-color: #2196F3; transform: translateY(0); }
-        }
-
-        @keyframes geneMutation {
-            0%, 100% { background-color: #f44336; }
-            50% { background-color: #ff1744; }
-        }
-
-        /* Evolution Stage Container */
-        .evolution-stage {
-            margin: 20px 0;
-            padding: 15px;
-            background: rgba(0,0,0,0.3);
-            border-radius: 8px;
-            border-left: 4px solid #4CAF50;
-        }
-
-        .evolution-stage h4 {
-            color: #4CAF50;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
-
-        .crossover-visualization {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            margin: 20px 0;
-            flex-wrap: wrap;
-        }
-
-        .parent-display, .child-display {
-            background: var(--surface-color);
-            border-radius: 8px;
-            padding: 15px;
-            margin: 10px;
-            border: 2px solid #555;
-            min-width: 200px;
-        }
-
-        .parent-display.selected {
-            border-color: #4CAF50;
-            box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
-        }
-
-        .gene-flow-arrow {
-            font-size: 2em;
-            color: #2196F3;
-            animation: arrowPulse 1.5s ease-in-out infinite;
-        }
-
-        @keyframes arrowPulse {
-            0%, 100% { opacity: 0.6; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.1); }
         }
 
         /* --- Tooltip System --- */
@@ -402,6 +302,154 @@
             padding: 15px;
             background-color: #1a1a1a;
             border-radius: 5px;
+        }
+
+        /* --- Recommendation Panel Styles --- */
+        #recommendation-panel {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 10px;
+            border: 1px solid #444;
+        }
+
+        #recommendation-panel h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recommendation-explanation {
+            background-color: rgba(76, 175, 80, 0.1);
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 4px solid var(--success-color);
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--text-muted-color);
+        }
+
+        #recommendation-analysis {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .analysis-text {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        #model-analysis {
+            color: var(--highlight-color);
+            font-weight: 500;
+        }
+
+        #movie-recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .movie-card {
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #444;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.3);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(45deg, #444, #666);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-poster::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg, 
+                rgba(229, 9, 20, 0.2) 0%, 
+                rgba(52, 152, 219, 0.2) 50%, 
+                rgba(76, 175, 80, 0.2) 100%
+            );
+            z-index: 1;
+        }
+
+        .movie-poster .icon {
+            z-index: 2;
+            position: relative;
+        }
+
+        .movie-info {
+            padding: 12px;
+        }
+
+        .movie-title {
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .movie-details {
+            font-size: 0.8em;
+            color: var(--text-muted-color);
+            margin-bottom: 8px;
+        }
+
+        .movie-reason {
+            background-color: rgba(229, 9, 20, 0.1);
+            padding: 6px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            color: var(--primary-color);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+        }
+
+        .movie-reason.action {
+            background-color: rgba(229, 9, 20, 0.1);
+            border-color: rgba(229, 9, 20, 0.3);
+            color: var(--primary-color);
+        }
+
+        .movie-reason.actor {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-color: rgba(52, 152, 219, 0.3);
+            color: var(--highlight-color);
+        }
+
+        .movie-reason.short {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-color: rgba(76, 175, 80, 0.3);
+            color: var(--success-color);
+        }
+
+        .movie-reason.balanced {
+            background-color: rgba(156, 39, 176, 0.1);
+            border-color: rgba(156, 39, 176, 0.3);
+            color: #9C27B0;
         }
 
         /* --- CSP Specific Styles --- */
@@ -685,21 +733,28 @@
                 padding: 15px;
             }
             
-            /* Evolution Visualization Responsive */
-            .crossover-visualization {
-                flex-direction: column;
-                align-items: stretch;
+            /* Recommendation Panel Responsive */
+            #movie-recommendations {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 10px;
             }
             
-            .parent-display, .child-display {
-                margin: 5px 0;
-                min-width: auto;
+            .movie-poster {
+                height: 200px;
+                font-size: 2.5em;
             }
             
-            .gene-flow-arrow {
-                font-size: 1.5em;
-                transform: rotate(90deg);
-                margin: 10px 0;
+            .movie-info {
+                padding: 10px;
+            }
+            
+            .movie-title {
+                font-size: 0.9em;
+            }
+            
+            .movie-reason {
+                font-size: 0.7em;
+                padding: 5px 6px;
             }
             
             /* Controls Responsive */
@@ -804,6 +859,49 @@
             }
             
             .chromosome-card {
+                padding: 12px;
+            }
+            
+            /* Recommendation Panel Mobile */
+            #movie-recommendations {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 8px;
+            }
+            
+            .movie-poster {
+                height: 160px;
+                font-size: 2em;
+            }
+            
+            .movie-info {
+                padding: 8px;
+            }
+            
+            .movie-title {
+                font-size: 0.8em;
+                margin-bottom: 3px;
+            }
+            
+            .movie-details {
+                font-size: 0.7em;
+                margin-bottom: 5px;
+            }
+            
+            .movie-reason {
+                font-size: 0.65em;
+                padding: 4px 5px;
+            }
+            
+            #recommendation-panel h4 {
+                font-size: 1.1em;
+            }
+            
+            .recommendation-explanation {
+                padding: 10px;
+                font-size: 0.9em;
+            }
+            
+            #recommendation-analysis {
                 padding: 12px;
             }
             

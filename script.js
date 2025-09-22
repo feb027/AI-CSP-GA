@@ -1,4 +1,30 @@
     document.addEventListener('DOMContentLoaded', () => {
+        // ======================= MOVIE DATABASE FOR RECOMMENDATIONS =======================
+        const MOVIE_DATABASE = [
+            // Action Movies
+            { title: "The Raid", genre: "action", actor: "other", duration: "short", icon: "⚔️" },
+            { title: "Mad Max: Fury Road", genre: "action", actor: "other", duration: "medium", icon: "🚗" },
+            { title: "John Wick", genre: "action", actor: "actorA", duration: "medium", icon: "🔫" },
+            { title: "Mission Impossible", genre: "action", actor: "actorA", duration: "long", icon: "🎯" },
+            { title: "Speed", genre: "action", actor: "other", duration: "short", icon: "🚌" },
+            
+            // Non-Action Movies with Actor A
+            { title: "The Lake House", genre: "romance", actor: "actorA", duration: "medium", icon: "💕" },
+            { title: "Constantine", genre: "supernatural", actor: "actorA", duration: "long", icon: "😈" },
+            { title: "The Devil's Advocate", genre: "thriller", actor: "actorA", duration: "long", icon: "⚖️" },
+            
+            // Short Movies
+            { title: "Lunch Break", genre: "drama", actor: "other", duration: "short", icon: "🥪" },
+            { title: "Quick Escape", genre: "action", actor: "other", duration: "short", icon: "🏃" },
+            { title: "Coffee Shop", genre: "romance", actor: "other", duration: "short", icon: "☕" },
+            
+            // Balanced/Other Movies
+            { title: "The Matrix", genre: "scifi", actor: "actorA", duration: "long", icon: "🤖" },
+            { title: "Inception", genre: "scifi", actor: "other", duration: "long", icon: "🌀" },
+            { title: "La La Land", genre: "musical", actor: "other", duration: "medium", icon: "🎵" },
+            { title: "Titanic", genre: "romance", actor: "other", duration: "long", icon: "🚢" }
+        ];
+
         // ======================= GENETIC ALGORITHM LOGIC =======================
         const gaViz = document.getElementById('ga-visualization');
         const evolveBtn = document.getElementById('evolve-btn');
@@ -9,8 +35,10 @@
         const bestFitnessScore = document.getElementById('best-fitness-score');
         const avgFitnessScore = document.getElementById('avg-fitness-score');
         const evolutionLog = document.getElementById('evolution-log');
-        const evolutionVisualization = document.getElementById('evolution-visualization');
-        const evolutionDetails = document.getElementById('evolution-details');
+        
+        // Recommendation panel elements
+        const modelAnalysis = document.getElementById('model-analysis');
+        const movieRecommendations = document.getElementById('movie-recommendations');
         
         // Parameter controls
         const mutationRateSlider = document.getElementById('mutation-rate');
@@ -50,19 +78,19 @@
         targetActionSlider.addEventListener('input', (e) => {
             TARGET_CHROMOSOME.action = parseInt(e.target.value) / 100;
             targetActionValue.textContent = (parseInt(e.target.value) / 100).toFixed(2);
-            updateGAVisualization(); // Update fitness calculations
+            updateGAVisualization(); // Update fitness calculations and recommendations
         });
         
         targetActorSlider.addEventListener('input', (e) => {
             TARGET_CHROMOSOME.actorA = parseInt(e.target.value) / 100;
             targetActorValue.textContent = (parseInt(e.target.value) / 100).toFixed(2);
-            updateGAVisualization();
+            updateGAVisualization(); // Update fitness calculations and recommendations
         });
         
         targetShortSlider.addEventListener('input', (e) => {
             TARGET_CHROMOSOME.short = parseInt(e.target.value) / 100;
             targetShortValue.textContent = (parseInt(e.target.value) / 100).toFixed(2);
-            updateGAVisualization();
+            updateGAVisualization(); // Update fitness calculations and recommendations
         });
 
         toggleElitismBtn.addEventListener('click', () => {
@@ -269,6 +297,9 @@
             bestFitnessScore.textContent = bestFitness;
             avgFitnessScore.textContent = avgFitness;
             
+            // Update recommendation panel with best chromosome
+            updateRecommendationPanel(bestChromosome);
+            
             // Update fitness history and chart
             if (generation > 0) {
                 fitnessHistory.best.push(parseFloat(bestFitness));
@@ -276,6 +307,143 @@
                 fitnessHistory.generations.push(generation);
                 drawFitnessChart();
             }
+        }
+
+        // ======================= RECOMMENDATION SYSTEM =======================
+        function analyzeChromosome(chromosome) {
+            const actionWeight = parseFloat(chromosome.action);
+            const actorWeight = parseFloat(chromosome.actorA);
+            const shortWeight = parseFloat(chromosome.short);
+            
+            let analysis = "Model ini ";
+            let preferences = [];
+            
+            if (actionWeight > 0.7) {
+                preferences.push(`menyukai film AKSI (bobot: ${actionWeight})`);
+            }
+            if (actorWeight > 0.7) {
+                preferences.push(`menyukai film dengan AKTOR A (bobot: ${actorWeight})`);
+            }
+            if (shortWeight > 0.7) {
+                preferences.push(`menyukai film PENDEK (bobot: ${shortWeight})`);
+            }
+            
+            if (preferences.length === 0) {
+                analysis += "belum memiliki preferensi yang kuat.";
+            } else {
+                analysis += preferences.join(", ") + ".";
+            }
+            
+            return analysis;
+        }
+        
+        function calculateMovieScore(movie, chromosome) {
+            let score = 0;
+            const actionWeight = parseFloat(chromosome.action);
+            const actorWeight = parseFloat(chromosome.actorA);
+            const shortWeight = parseFloat(chromosome.short);
+            
+            // Action genre scoring
+            if (movie.genre === "action") {
+                score += actionWeight * 1.0;
+            }
+            
+            // Actor A scoring
+            if (movie.actor === "actorA") {
+                score += actorWeight * 1.0;
+            }
+            
+            // Duration scoring
+            if (movie.duration === "short") {
+                score += shortWeight * 1.0;
+            }
+            
+            // Add small base score for variety
+            score += 0.1;
+            
+            return score;
+        }
+        
+        function getTopRecommendations(chromosome, count = 5) {
+            const moviesWithScores = MOVIE_DATABASE.map(movie => ({
+                ...movie,
+                score: calculateMovieScore(movie, chromosome)
+            }));
+            
+            // Sort by score descending and take top recommendations
+            return moviesWithScores
+                .sort((a, b) => b.score - a.score)
+                .slice(0, count);
+        }
+        
+        function determineRecommendationReason(movie, chromosome) {
+            const actionWeight = parseFloat(chromosome.action);
+            const actorWeight = parseFloat(chromosome.actorA);
+            const shortWeight = parseFloat(chromosome.short);
+            
+            let reasons = [];
+            
+            if (movie.genre === "action" && actionWeight > 0.6) {
+                reasons.push({ text: "Genre Aksi", type: "action" });
+            }
+            if (movie.actor === "actorA" && actorWeight > 0.6) {
+                reasons.push({ text: "Aktor A", type: "actor" });
+            }
+            if (movie.duration === "short" && shortWeight > 0.6) {
+                reasons.push({ text: "Durasi Pendek", type: "short" });
+            }
+            
+            if (reasons.length === 0) {
+                return { text: "Rekomendasi Seimbang", type: "balanced" };
+            } else if (reasons.length === 1) {
+                return reasons[0];
+            } else {
+                return { text: reasons.map(r => r.text).join(" + "), type: "balanced" };
+            }
+        }
+        
+        function updateRecommendationPanel(bestChromosome) {
+            if (!bestChromosome) {
+                modelAnalysis.textContent = "Belum ada model terbaik";
+                movieRecommendations.innerHTML = "";
+                return;
+            }
+            
+            // Update analysis
+            const analysis = analyzeChromosome(bestChromosome);
+            modelAnalysis.textContent = analysis;
+            
+            // Get recommendations
+            const recommendations = getTopRecommendations(bestChromosome, 5);
+            
+            // Clear previous recommendations
+            movieRecommendations.innerHTML = "";
+            
+            // Generate movie cards
+            recommendations.forEach((movie, index) => {
+                const reason = determineRecommendationReason(movie, bestChromosome);
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                
+                movieCard.innerHTML = `
+                    <div class="movie-poster">
+                        <span class="icon">${movie.icon}</span>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-details">${capitalizeFirst(movie.genre)} • ${capitalizeFirst(movie.duration)}</div>
+                        <div class="movie-reason ${reason.type}">
+                            ${reason.text} (Skor: ${movie.score.toFixed(2)})
+                        </div>
+                    </div>
+                `;
+                
+                movieRecommendations.appendChild(movieCard);
+            });
+        }
+        
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
         }
 
         function toggleEliteStatus(chromosome, index) {
@@ -300,14 +468,9 @@
             
             evolveBtn.disabled = true;
             evolveBtn.textContent = 'Sedang Berevolusi...';
-            evolutionVisualization.style.display = 'block';
             
             generation++;
             logEvolution(`--- Generasi ${generation} ---`);
-            
-            // Step 1: Selection with animation
-            evolutionDetails.innerHTML = '<h5>Tahap 1: Seleksi Induk</h5><p>Memilih individu terbaik sebagai induk...</p>';
-            await animateSelection();
             
             // Step 2: Preserve elites
             const preservedElites = [];
@@ -322,11 +485,10 @@
                 });
                 logEvolution(`${preservedElites.length} individu elite dilindungi dari perubahan.`);
             }
-            
+
             const parents = selection();
             
-            // Step 3: Crossover and Mutation with animation
-            evolutionDetails.innerHTML = '<h5>Tahap 2: Crossover dan Mutasi</h5><p>Menghasilkan keturunan baru...</p>';
+            // Step 3: Crossover and Mutation
             const newPopulation = [...preservedElites, ...parents.slice(0, Math.max(1, Math.ceil(POPULATION_SIZE / 4)))];
             
             let childCount = 0;
@@ -334,139 +496,23 @@
                 const parent1 = parents[Math.floor(Math.random() * parents.length)];
                 const parent2 = parents[Math.floor(Math.random() * parents.length)];
                 
-                await animateCrossover(parent1, parent2, childCount);
-                
                 let child = crossover(parent1, parent2);
-                const mutatedChild = await animateMutation(child);
+                const mutatedChild = mutation(child);
                 newPopulation.push(mutatedChild);
                 childCount++;
-                
-                await new Promise(resolve => setTimeout(resolve, 500));
             }
 
             population = newPopulation;
             generationCounter.textContent = `Generasi: ${generation}`;
             
-            // Step 4: Update visualization
-            evolutionDetails.innerHTML = '<h5>Tahap 3: Evaluasi Fitness</h5><p>Menghitung fitness generasi baru...</p>';
-            await new Promise(resolve => setTimeout(resolve, 800));
-            
+            // Update visualization and recommendations immediately
             updateGAVisualization();
             
             logEvolution(`Total ${childCount} anak baru lahir. Populasi saat ini: ${population.length} individu.`);
             logEvolution('');
             
-            evolutionVisualization.style.display = 'none';
             evolveBtn.disabled = false;
             evolveBtn.textContent = 'Evolusikan 1 Generasi';
-        }
-
-        async function animateSelection() {
-            const cards = document.querySelectorAll('.chromosome-card');
-            
-            // First, dim all cards
-            cards.forEach(card => card.classList.add('parent-dimmed'));
-            await new Promise(resolve => setTimeout(resolve, 500));
-            
-            // Then highlight the best ones
-            const topHalf = Math.ceil(cards.length / 2);
-            for (let i = 0; i < topHalf; i++) {
-                cards[i].classList.remove('parent-dimmed');
-                cards[i].classList.add('parent-selected');
-                await new Promise(resolve => setTimeout(resolve, 200));
-            }
-            
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            
-            // Remove animation classes
-            cards.forEach(card => {
-                card.classList.remove('parent-selected', 'parent-dimmed');
-            });
-        }
-
-        async function animateCrossover(parent1, parent2, childIndex) {
-            logEvolution(`[Reproduksi]: Mengawinkan Parent dengan Fitness ${parent1.fitness} dan ${parent2.fitness}.`);
-            
-            const crossoverViz = document.createElement('div');
-            crossoverViz.className = 'crossover-visualization';
-            crossoverViz.innerHTML = `
-                <div class="parent-display selected">
-                    <h5>Induk 1 (Fitness: ${parent1.fitness})</h5>
-                    <div class="gene">Aksi: ${parent1.action}</div>
-                    <div class="gene">Aktor A: ${parent1.actorA}</div>
-                    <div class="gene">Pendek: ${parent1.short}</div>
-                </div>
-                <div class="gene-flow-arrow">→</div>
-                <div class="child-display child-creating">
-                    <h5>Anak #${childIndex + 1}</h5>
-                    <div class="gene" id="child-action">Aksi: ?</div>
-                    <div class="gene" id="child-actor">Aktor A: ?</div>
-                    <div class="gene" id="child-short">Pendek: ?</div>
-                </div>
-                <div class="gene-flow-arrow">←</div>
-                <div class="parent-display selected">
-                    <h5>Induk 2 (Fitness: ${parent2.fitness})</h5>
-                    <div class="gene">Aksi: ${parent2.action}</div>
-                    <div class="gene">Aktor A: ${parent2.actorA}</div>
-                    <div class="gene">Pendek: ${parent2.short}</div>
-                </div>
-            `;
-            
-            evolutionDetails.appendChild(crossoverViz);
-            
-            // Animate gene transfer
-            const keys = ['action', 'actorA', 'short'];
-            const crossoverPoint = Math.floor(Math.random() * keys.length);
-            
-            for (let i = 0; i < keys.length; i++) {
-                const key = keys[i];
-                const geneElement = document.getElementById(`child-${key === 'actorA' ? 'actor' : key}`);
-                const value = i <= crossoverPoint ? parent1[key] : parent2[key];
-                
-                geneElement.classList.add('gene-transferring');
-                await new Promise(resolve => setTimeout(resolve, 300));
-                
-                geneElement.textContent = key === 'actorA' ? `Aktor A: ${value}` : 
-                                         key === 'action' ? `Aksi: ${value}` : `Pendek: ${value}`;
-                geneElement.classList.remove('gene-transferring');
-                
-                await new Promise(resolve => setTimeout(resolve, 200));
-            }
-            
-            await new Promise(resolve => setTimeout(resolve, 500));
-            evolutionDetails.removeChild(crossoverViz);
-        }
-
-        async function animateMutation(chromosome) {
-            const mutated = { ...chromosome };
-            const keys = Object.keys(mutated).filter(k => k !== 'fitness');
-            let mutationOccurred = false;
-            
-            for (const key of keys) {
-                if (Math.random() < MUTATION_RATE) {
-                    const oldValue = mutated[key];
-                    mutated[key] = (parseFloat(mutated[key]) + (Math.random() - 0.5) * 0.2).toFixed(2);
-                    if (mutated[key] < 0) mutated[key] = '0.00';
-                    if (mutated[key] > 1) mutated[key] = '1.00';
-                    
-                    // Show mutation animation
-                    const mutationViz = document.createElement('div');
-                    mutationViz.innerHTML = `<span class="gene-mutating">${key}: ${oldValue} → ${mutated[key]}</span>`;
-                    evolutionDetails.appendChild(mutationViz);
-                    
-                    logEvolution(`[Mutasi]: Gen '${key}' berubah dari ${oldValue} menjadi ${mutated[key]}.`);
-                    mutationOccurred = true;
-                    
-                    await new Promise(resolve => setTimeout(resolve, 800));
-                    evolutionDetails.removeChild(mutationViz);
-                }
-            }
-            
-            if (!mutationOccurred) {
-                logEvolution(`[Mutasi]: Tidak ada mutasi pada individu ini.`);
-            }
-            
-            return mutated;
         }
 
         // --- Initial GA Setup ---
