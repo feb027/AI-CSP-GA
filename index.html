@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Interaktif: GA & CSP</title>
+    <link rel="stylesheet" href="style.css">
+<body>
+    <div class="container">
+        <header>
+            <h1>Laporan Interaktif Kelompok</h1>
+            <p>Studi Kasus: Genetic Algorithm (GA) & Constraint Satisfaction Problem (CSP)</p>
+        </header>
+
+        <main>
+            <!-- ======================= GENETIC ALGORITHM CASE STUDY ======================= -->
+            <section id="ga" class="case-study">
+                <h2>1. Genetic Algorithm (GA): Sistem Rekomendasi Netflix</h2>
+                <p>
+                    Genetic Algorithm (GA) adalah teknik optimasi yang terinspirasi dari evolusi biologis. Netflix dapat menggunakan GA untuk "mengevolusikan" model rekomendasi terbaik bagi setiap pengguna, dengan tujuan memaksimalkan kepuasan dan interaksi (<em>engagement</em>).
+                </p>
+
+                <h3>Komponen Genetic Algorithm</h3>
+                <p><strong>Kromosom & Gen:</strong> Sebuah <strong>kromosom</strong> bukanlah film, melainkan sebuah <strong>formula atau model rekomendasi</strong>. Setiap <strong>gen</strong> di dalam kromosom adalah bobot (<em>weight</em>) yang menentukan seberapa penting suatu fitur (seperti genre atau aktor) bagi pengguna.</p>
+                <p><strong>Fungsi Fitness:</strong> Kebugaran sebuah model diukur berdasarkan seberapa baik rekomendasinya diterima oleh pengguna. Metriknya bisa berupa waktu tonton, jumlah "like", atau rasio klik. Model dengan <em>engagement</em> tertinggi memiliki skor <strong>fitness</strong> tertinggi.</p>
+                <p><strong>Evolusi (Seleksi, Crossover, Mutasi):</strong> Model-model terbaik (<strong>seleksi</strong>) akan dikombinasikan (<strong>crossover</strong>) untuk menghasilkan model baru yang lebih baik. Perubahan kecil acak (<strong>mutasi</strong>) juga diterapkan untuk menemukan preferensi baru. Proses ini diulang-ulang dalam banyak "generasi".</p>
+
+                <div class="interactive-zone">
+                    <h3>Simulasi Interaktif: Evolusi Model Rekomendasi</h3>
+                    <p>Di bawah ini adalah populasi model rekomendasi (kromosom). Target kita adalah menemukan model yang cocok untuk pengguna yang suka <strong>Aksi</strong> dan <strong>Aktor A</strong>, tapi tidak terlalu suka film pendek.</p>
+                    
+                    <!-- Parameter Controls -->
+                    <div class="ga-controls">
+                        <div class="parameter-group">
+                            <label for="mutation-rate">Tingkat Mutasi:</label>
+                            <input type="range" id="mutation-rate" min="0" max="50" value="10" step="1">
+                            <span id="mutation-rate-value">10%</span>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="population-size">Ukuran Populasi:</label>
+                            <select id="population-size">
+                                <option value="4">4</option>
+                                <option value="6">6</option>
+                                <option value="8">8</option>
+                                <option value="12">12</option>
+                            </select>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="target-action">Target Aksi:</label>
+                            <input type="range" id="target-action" min="0" max="100" value="90" step="1">
+                            <span id="target-action-value">0.90</span>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="target-actor">Target Aktor A:</label>
+                            <input type="range" id="target-actor" min="0" max="100" value="80" step="1">
+                            <span id="target-actor-value">0.80</span>
+                        </div>
+                        <div class="parameter-group">
+                            <label for="target-short">Target Film Pendek:</label>
+                            <input type="range" id="target-short" min="0" max="100" value="20" step="1">
+                            <span id="target-short-value">0.20</span>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="evolve-btn" class="primary-btn">Evolusikan 1 Generasi</button>
+                        <button id="reset-ga-btn" class="secondary-btn">Reset Populasi</button>
+                        <p id="generation-counter">Generasi: 0</p>
+                    </div>
+
+                    <div id="ga-summary">
+                        <strong>Model Terbaik Saat Ini:</strong> <span id="best-chromosome-info">Belum ada</span><br>
+                        <strong>Skor Fitness Terbaik:</strong> <span id="best-fitness-score">0</span><br>
+                        <strong>Skor Fitness Rata-rata:</strong> <span id="avg-fitness-score">0</span>
+                    </div>
+
+                    <!-- Grafik Fitness -->
+                    <div id="fitness-chart-container">
+                        <h4>Grafik Evolusi Fitness</h4>
+                        <canvas id="fitness-chart" width="600" height="300"></canvas>
+                    </div>
+
+                    <!-- Log Evolusi -->
+                    <div id="evolution-log-container">
+                        <h4>Log Proses Evolusi</h4>
+                        <div id="evolution-log"></div>
+                    </div>
+
+                    <div id="ga-visualization">
+                        <!-- Chromosome cards will be generated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================= CONSTRAINT SATISFACTION PROBLEM CASE STUDY ======================= -->
+            <section id="csp" class="case-study">
+                <h2>2. Constraint Satisfaction Problem (CSP): Pemilihan Kursi Bioskop</h2>
+                <p>
+                    CSP adalah metode untuk menyelesaikan masalah dengan menemukan solusi yang memenuhi sejumlah batasan (<em>constraints</em>). Pemilihan kursi bioskop untuk grup adalah contoh sempurna, di mana tujuannya adalah menemukan serangkaian kursi kosong yang memenuhi aturan tertentu.
+                </p>
+
+                <h3>Komponen Constraint Satisfaction Problem</h3>
+                <p><strong>Variabel:</strong> Setiap orang atau tiket dalam grup pemesanan. Jika Anda memesan untuk 3 orang, maka variabelnya adalah <code>Orang_1</code>, <code>Orang_2</code>, dan <code>Orang_3</code>.</p>
+                <p><strong>Domain:</strong> Kumpulan semua nilai yang mungkin untuk setiap variabel. Dalam kasus ini, domain adalah <strong>semua kursi yang masih tersedia</strong> di bioskop.</p>
+                <p><strong>Constraint (Batasan):</strong> Aturan yang harus dipenuhi agar solusi valid.
+                    <ul>
+                        <li><strong>Constraint Unik:</strong> Setiap orang harus duduk di kursi yang berbeda.</li>
+                        <li><strong>Constraint Bersebelahan:</strong> Semua anggota grup harus duduk berdampingan.</li>
+                        <li><strong>Constraint Baris Tunggal:</strong> Semua anggota grup harus berada di baris yang sama.</li>
+                    </ul>
+                </p>
+
+                <div class="interactive-zone">
+                     <h3>Simulasi Interaktif: Pencarian Kursi Bioskop</h3>
+                    <p>Klik kursi untuk mengatur kursi yang terisi/kosong secara manual, lalu masukkan jumlah kursi yang ingin Anda pesan. Sistem akan mencari blok kursi kosong yang memenuhi batasan.</p>
+                    
+                    <div class="controls">
+                        <label for="seat-count">Jumlah Kursi:</label>
+                        <input type="number" id="seat-count" value="3" min="1" max="10">
+                        <button id="find-seats-btn" class="secondary-btn">Cari Kursi</button>
+                        <button id="reset-seats-btn">Reset</button>
+                        <button id="toggle-edit-mode" class="edit-btn">Mode Edit: OFF</button>
+                    </div>
+
+                    <!-- Log Pencarian CSP -->
+                    <div id="search-log-container">
+                        <h4>Log Proses Pencarian</h4>
+                        <div id="search-log"></div>
+                    </div>
+
+                    <div id="cinema-container">
+                        <div id="screen">LAYAR BIOSKOP</div>
+                        <div id="seat-map">
+                            <!-- Seats will be generated by JS -->
+                        </div>
+                    </div>
+                    <p id="csp-message"></p>
+                    
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color available"></div>
+                            <span>Tersedia</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color occupied"></div>
+                            <span>Terisi</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color selected"></div>
+                            <span>Dipilih</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color testing"></div>
+                            <span>Sedang Diuji</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color conflict"></div>
+                            <span>Konflik</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
