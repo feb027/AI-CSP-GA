@@ -21,9 +21,39 @@
                 </p>
 
                 <h3>Komponen Genetic Algorithm</h3>
-                <p><strong>Kromosom & Gen:</strong> Sebuah <strong>kromosom</strong> bukanlah film, melainkan sebuah <strong>formula atau model rekomendasi</strong>. Setiap <strong>gen</strong> di dalam kromosom adalah bobot (<em>weight</em>) yang menentukan seberapa penting suatu fitur (seperti genre atau aktor) bagi pengguna.</p>
-                <p><strong>Fungsi Fitness:</strong> Kebugaran sebuah model diukur berdasarkan seberapa baik rekomendasinya diterima oleh pengguna. Metriknya bisa berupa waktu tonton, jumlah "like", atau rasio klik. Model dengan <em>engagement</em> tertinggi memiliki skor <strong>fitness</strong> tertinggi.</p>
-                <p><strong>Evolusi (Seleksi, Crossover, Mutasi):</strong> Model-model terbaik (<strong>seleksi</strong>) akan dikombinasikan (<strong>crossover</strong>) untuk menghasilkan model baru yang lebih baik. Perubahan kecil acak (<strong>mutasi</strong>) juga diterapkan untuk menemukan preferensi baru. Proses ini diulang-ulang dalam banyak "generasi".</p>
+                <p><strong>Kromosom & Gen:</strong> Sebuah <strong>kromosom</strong> 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Kromosom adalah representasi dari satu solusi kandidat dalam populasi. Dalam konteks Netflix, satu kromosom mewakili satu model rekomendasi dengan berbagai parameter bobot.</span>
+                </span>
+                bukanlah film, melainkan sebuah <strong>formula atau model rekomendasi</strong>. Setiap <strong>gen</strong> 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Gen adalah komponen individual dari kromosom yang mewakili satu parameter atau fitur. Dalam hal ini, setiap gen adalah bobot numerik untuk fitur tertentu seperti genre atau aktor.</span>
+                </span>
+                di dalam kromosom adalah bobot (<em>weight</em>) yang menentukan seberapa penting suatu fitur (seperti genre atau aktor) bagi pengguna.</p>
+                <p><strong>Fungsi Fitness:</strong> Kebugaran 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Fitness adalah skor numerik yang mengukur seberapa baik atau 'bugar' sebuah solusi. Semakin tinggi nilai fitness, semakin baik solusi tersebut dalam menyelesaikan masalah yang diberikan.</span>
+                </span>
+                sebuah model diukur berdasarkan seberapa baik rekomendasinya diterima oleh pengguna. Metriknya bisa berupa waktu tonton, jumlah "like", atau rasio klik. Model dengan <em>engagement</em> tertinggi memiliki skor <strong>fitness</strong> tertinggi.</p>
+                <p><strong>Evolusi (Seleksi, Crossover, Mutasi):</strong> Model-model terbaik (<strong>seleksi</strong>) 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Seleksi adalah proses memilih individu terbaik dari populasi untuk menjadi induk generasi berikutnya, biasanya berdasarkan nilai fitness mereka.</span>
+                </span>
+                akan dikombinasikan (<strong>crossover</strong>) 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Crossover adalah proses reproduksi dimana dua induk menghasilkan keturunan dengan menggabungkan gen-gen mereka. Mirip dengan pewarisan sifat dalam biologi.</span>
+                </span>
+                untuk menghasilkan model baru yang lebih baik. Perubahan kecil acak (<strong>mutasi</strong>) 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Mutasi adalah perubahan acak kecil pada gen untuk menjaga keragaman populasi dan memungkinkan eksplorasi solusi baru yang tidak bisa dicapai hanya dengan crossover.</span>
+                </span>
+                juga diterapkan untuk menemukan preferensi baru. Proses ini diulang-ulang dalam banyak "generasi".</p>
 
                 <div class="interactive-zone">
                     <h3>Simulasi Interaktif: Evolusi Model Rekomendasi</h3>
@@ -65,7 +95,16 @@
                     <div class="controls">
                         <button id="evolve-btn" class="primary-btn">Evolusikan 1 Generasi</button>
                         <button id="reset-ga-btn" class="secondary-btn">Reset Populasi</button>
+                        <button id="toggle-elitism-btn" class="secondary-btn">Elitisme: OFF</button>
                         <p id="generation-counter">Generasi: 0</p>
+                    </div>
+
+                    <!-- Evolution Visualization Container -->
+                    <div id="evolution-visualization" style="display: none;">
+                        <div class="evolution-stage">
+                            <h4>Tahap Evolusi Sedang Berlangsung...</h4>
+                            <div id="evolution-details"></div>
+                        </div>
                     </div>
 
                     <div id="ga-summary">
@@ -100,13 +139,25 @@
                 </p>
 
                 <h3>Komponen Constraint Satisfaction Problem</h3>
-                <p><strong>Variabel:</strong> Setiap orang atau tiket dalam grup pemesanan. Jika Anda memesan untuk 3 orang, maka variabelnya adalah <code>Orang_1</code>, <code>Orang_2</code>, dan <code>Orang_3</code>.</p>
-                <p><strong>Domain:</strong> Kumpulan semua nilai yang mungkin untuk setiap variabel. Dalam kasus ini, domain adalah <strong>semua kursi yang masih tersedia</strong> di bioskop.</p>
+                <p><strong>Variabel:</strong> Setiap orang atau tiket dalam grup pemesanan. 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Variabel adalah entitas yang perlu diberi nilai. Dalam CSP kursi bioskop, variabel adalah setiap orang yang membutuhkan kursi.</span>
+                </span>
+                Jika Anda memesan untuk 3 orang, maka variabelnya adalah <code>Orang_1</code>, <code>Orang_2</code>, dan <code>Orang_3</code>.</p>
+                <p><strong>Domain:</strong> Kumpulan semua nilai yang mungkin untuk setiap variabel. 
+                <span class="tooltip-container">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">Domain adalah himpunan semua nilai yang mungkin dapat diassign ke sebuah variabel. Domain dapat berubah selama proses pencarian karena constraint propagation.</span>
+                </span>
+                Dalam kasus ini, domain adalah <strong>semua kursi yang masih tersedia</strong> di bioskop.</p>
                 <p><strong>Constraint (Batasan):</strong> Aturan yang harus dipenuhi agar solusi valid.
                     <ul>
                         <li><strong>Constraint Unik:</strong> Setiap orang harus duduk di kursi yang berbeda.</li>
                         <li><strong>Constraint Bersebelahan:</strong> Semua anggota grup harus duduk berdampingan.</li>
                         <li><strong>Constraint Baris Tunggal:</strong> Semua anggota grup harus berada di baris yang sama.</li>
+                        <li><strong>Constraint Social Distancing:</strong> Anggota grup duduk berdampingan dengan jarak satu kursi kosong di antara mereka.</li>
+                        <li><strong>Constraint Pasangan:</strong> Untuk grup genap, cari pasangan kursi bersebelahan yang tersebar.</li>
                     </ul>
                 </p>
 
@@ -117,6 +168,18 @@
                     <div class="controls">
                         <label for="seat-count">Jumlah Kursi:</label>
                         <input type="number" id="seat-count" value="3" min="1" max="10">
+                        
+                        <label for="constraint-type">Jenis Batasan:</label>
+                        <select id="constraint-type">
+                            <option value="adjacent">Bersebelahan</option>
+                            <option value="social-distancing">Social Distancing</option>
+                            <option value="couples">Pasangan (Couple Seats)</option>
+                        </select>
+                        
+                        <label for="animation-speed">Kecepatan Animasi:</label>
+                        <input type="range" id="animation-speed" min="1" max="5" value="3" step="1">
+                        <span id="speed-label">Normal</span>
+                        
                         <button id="find-seats-btn" class="secondary-btn">Cari Kursi</button>
                         <button id="reset-seats-btn">Reset</button>
                         <button id="toggle-edit-mode" class="edit-btn">Mode Edit: OFF</button>
